@@ -1,0 +1,1 @@
+ALTER TABLE `store_settings` ADD `storeLogo` varchar(1000) DEFAULT 'https://images.unsplash.com/photo-1618005198919-d3d4b5a92ead?auto=format&fit=crop&w=300&q=88' NOT NULL;
