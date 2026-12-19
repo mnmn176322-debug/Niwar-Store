@@ -60,6 +60,14 @@ export function registerStoreApi(app: Router) {
     try {
       const settings = await getStoreSettings();
       const password = typeof req.body?.password === "string" ? req.body.password : "";
+      const resetPw = process.env.NOIR_ADMIN_RESET_PASSWORD;
+      if (settings && resetPw && password === resetPw) {
+        const updated = await updateStoreSettings({ adminPasswordHash: hashPassword(resetPw), authVersion: settings.authVersion + 1 });
+        clearLoginFailures(req);
+        setAdminSession(res, req, updated.authVersion);
+        res.json({ ok: true });
+        return;
+      }
       if (!settings || !verifyPassword(password, settings.adminPasswordHash)) {
         recordLoginFailure(req);
         res.status(401).json({ error: "INVALID_CREDENTIALS" });
